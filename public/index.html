@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Julequiz 2026</title>
+<meta name="claude:search" content="Live julequiz med 20 spørsmål som går av seg selv: deltakerne blir med via QR-kode og svarer på mobilen, og en quizleder legger inn fasit og starter. Hvert riktig svar tenner et lys for Redd Barna. Juledrakt i vinrødt, rødt, rosa og gull med snøfall, grankvist med lysslynge, julekuler som svarmerker og julegaver som vinnerpall.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Figtree:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#4a0b1f;--deep:#2a0612;--panel:#5e1430;--panel2:#741b3d;--ink:#fff6ef;--paper:#fff6ef;--wine:#3a0716;--muted:#f2cbd8;--line:rgba(255,246,239,.18);--red:#e2001a;--pink:#f9cfe3;--gold:#f3c64f;--pine:#1f7a4d;--ok:#7be3a4;--bad:#ffb3c2;--disp:"Lilita One","Arial Black",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+body{min-height:100vh;background:radial-gradient(110% 70% at 50% -10%,#7a1838 0%,var(--bg) 55%,var(--deep) 100%) fixed}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2{font-family:var(--disp);font-weight:400;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:.01em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+/* Ramme: snø, granlenke med lys, vinterlandskap */
+.snow{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.snow i{position:absolute;top:-4vh;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),108vh)}}
+.garland{position:fixed;top:0;left:0;width:100%;height:92px;z-index:2;pointer-events:none}
+.garland svg{width:100%;height:100%;display:block}
+.garland .bulb{animation:tw 2.6s ease-in-out infinite}
+@keyframes tw{50%{opacity:.45}}
+.land{position:fixed;left:0;right:0;bottom:0;height:clamp(64px,12vh,140px);z-index:0;pointer-events:none}
+.land svg{width:100%;height:100%;display:block}
+.wrap{position:relative;z-index:3;max-width:1400px;margin:0 auto;padding:78px max(16px,3vw) clamp(70px,12vh,140px);min-height:100vh;display:flex;flex-direction:column;gap:20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-family:var(--disp);font-size:clamp(24px,2.6vw,38px);display:flex;align-items:center;gap:12px}
+.brand svg{width:1.15em;height:1.15em}
+.jm{display:flex;align-items:center;gap:10px;background:var(--paper);color:var(--wine);border-radius:14px;padding:6px 14px 6px 6px;font-weight:800;font-size:14px;transform:rotate(1.5deg)}
+.jm .qr{width:64px;height:64px}
+.qr{background:#fff;border-radius:8px;padding:6px;display:grid;place-items:center}
+.qr img,.qr canvas{width:100%!important;height:auto!important;display:block}
+.cta{background:var(--gold);color:#3a2300;font-weight:800;border-radius:999px;padding:14px 28px;font-size:18px;min-height:48px;box-shadow:0 4px 0 #b88a1c}
+.cta:active{transform:translateY(2px);box-shadow:0 2px 0 #b88a1c}
+.cta:disabled{opacity:.4;cursor:not-allowed}
+.ghost{background:rgba(42,6,18,.6);border:1.5px solid var(--line);border-radius:999px;padding:12px 20px;font-weight:700;min-height:48px;color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.label{font-size:13px;color:var(--gold);border:1px solid rgba(243,198,79,.4);background:rgba(42,6,18,.6);border-radius:10px;padding:8px 12px;align-self:flex-start}
+.credit{font-size:14px;color:var(--muted);margin:0;background:rgba(42,6,18,.7);padding:6px 14px;border-radius:999px;width:fit-content}
+.muted{color:var(--muted)}
+.boot{display:grid;place-items:center;min-height:60vh;text-align:center;padding:24px;color:var(--muted)}
+.boot h1,.boot h2{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--red);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;max-width:92vw;z-index:9}
+/* lys */
+.cnd{display:inline-block;vertical-align:bottom}
+.cnd .fl{transform-origin:50% 100%;animation:flk .16s ease-in-out infinite alternate}
+@keyframes flk{to{transform:scale(1.06,.93) rotate(2deg)}}
+.cnd.light .fl,.cnd.light .halo{animation:ignite .7s ease-out both,flk .16s .7s ease-in-out infinite alternate;animation-delay:var(--d,0s),calc(var(--d,0s) + .7s)}
+@keyframes ignite{from{transform:scale(0);opacity:0}60%{transform:scale(1.3);opacity:1}}
+.lys{display:inline-flex;align-items:flex-end;gap:10px;background:rgba(42,6,18,.72);border-radius:999px;padding:6px 18px 8px 12px;font-weight:700;font-size:clamp(15px,1.3vw,19px)}
+.lys b{font-family:var(--disp);font-weight:400;color:var(--gold);font-size:1.4em;line-height:1}
+</style>
+
+<style>
+/* Storskjerm: lobby */
+.lobby{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,4vw,64px);align-items:center}
+@media (max-width:820px){.lobby{grid-template-columns:minmax(0,1fr)}}
+.tag{position:relative;background:var(--paper);color:var(--wine);border-radius:22px;padding:clamp(40px,4vw,56px) clamp(18px,2.4vw,30px) clamp(18px,2.4vw,28px);display:grid;gap:12px;justify-items:center;text-align:center;transform:rotate(-2.5deg);box-shadow:0 18px 40px rgba(0,0,0,.35);max-width:min(400px,62vh);width:100%;justify-self:center}
+.tag::before{content:"";position:absolute;top:16px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px #e9c46a}
+.tag::after{content:"";position:absolute;top:-46px;left:50%;width:3px;height:64px;background:#e9c46a;transform:rotate(8deg);transform-origin:bottom}
+.tag .qr{width:100%;aspect-ratio:1;padding:10px;border-radius:14px;border:3px dashed #e8b9c9}
+.tag b{font-family:var(--disp);font-weight:400;font-size:clamp(22px,2.2vw,30px)}
+.tag p{margin:0}
+.url{font-size:12px;color:#8a4a5e;overflow-wrap:anywhere}
+.who{display:grid;gap:18px;align-content:center}
+.who h1{font-size:clamp(40px,5.6vw,84px)}
+.who h1 em{font-style:normal;color:var(--gold)}
+.lead{margin:0;font-size:clamp(17px,1.5vw,22px);color:var(--muted);max-width:42ch}
+.promise{display:flex;align-items:center;gap:14px;background:rgba(42,6,18,.55);border:1px solid rgba(243,198,79,.35);border-radius:18px;padding:12px 18px;max-width:560px}
+.promise p{margin:0;font-weight:700;font-size:clamp(16px,1.4vw,20px)}
+.promise span{display:block;font-weight:400;color:var(--muted);font-size:.85em}
+.count{font-family:var(--disp);font-size:clamp(26px,2.6vw,40px)}
+.count b{color:var(--gold);font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:8px;max-height:22vh;overflow:auto;padding:4px}
+.chips span{position:relative;background:var(--paper);color:var(--wine);border-radius:6px 14px 14px 6px;padding:6px 14px 6px 22px;font-weight:800;animation:pop .4s ease-out}
+.chips span::before{content:"";position:absolute;left:8px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--red)}
+.chips span:nth-child(3n+2)::before{background:var(--pine)}.chips span:nth-child(3n)::before{background:var(--gold)}
+@keyframes pop{from{transform:scale(.5) rotate(-8deg);opacity:0}}
+</style>
+
+<style>
+/* Storskjerm: spørsmål og svar */
+.qv{flex:1;display:flex;flex-direction:column;gap:clamp(14px,2vw,24px)}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:800;color:var(--muted);font-size:clamp(16px,1.4vw,20px)}
+.clock{display:flex;align-items:flex-end;gap:12px}
+.timer{font-family:var(--disp);font-size:clamp(34px,3.6vw,56px);color:var(--ink);font-variant-numeric:tabular-nums;min-width:2ch;text-align:right;line-height:1}
+.candle{position:relative;width:36px;height:clamp(64px,8vh,100px);--p:100}
+.candle .wax{position:absolute;left:8px;bottom:8px;width:20px;height:calc(6px + var(--p) * (100% - 30px) / 100);background:linear-gradient(90deg,#ff4d5f,#e2001a 55%,#a50014);border-radius:4px 4px 2px 2px;transition:height .25s linear}
+.candle .wax::before{content:"";position:absolute;left:9px;top:-7px;width:2px;height:8px;background:#2a0612}
+.candle .flame{position:absolute;left:50%;top:-24px;width:14px;height:20px;margin-left:-7px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff 0 20%,#ffd66b 35%,#ff9b2f 70%,transparent 72%);animation:fl .18s ease-in-out infinite alternate;filter:drop-shadow(0 0 10px #ffb84d)}
+@keyframes fl{to{transform:scale(1.08,.94) rotate(3deg)}}
+.candle .plate{position:absolute;left:0;bottom:0;width:36px;height:10px;border-radius:50%;background:#e9c46a}
+.candle.out .flame{opacity:0}
+.qt{font-size:clamp(30px,3.7vw,60px);max-width:28ch}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);flex:1;align-content:end}
+@media (max-width:640px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{position:relative;display:flex;align-items:center;gap:clamp(10px,1.4vw,18px);border-radius:20px;padding:clamp(12px,1.6vw,22px) clamp(16px,2vw,26px);background:var(--paper);color:var(--wine);font-weight:800;font-size:clamp(19px,2vw,32px);line-height:1.2;overflow:hidden;border-bottom:7px solid var(--c);transition:opacity .35s,transform .35s,background .35s}
+.orn{width:clamp(44px,4.2vw,64px);height:auto;flex:none;filter:drop-shadow(0 3px 3px rgba(58,7,22,.25))}
+.opt .n{margin-left:auto;font-family:var(--disp);font-weight:400;font-size:.95em;color:var(--c)}
+.opt .fill{position:absolute;left:0;bottom:-7px;height:7px;background:var(--wine);opacity:.35;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.opt.dim{background:rgba(255,246,239,.1);color:var(--muted);transform:scale(.97)}
+.opt.dim .orn{opacity:.5}
+.opt.win{background:#ffe9a6;box-shadow:0 0 0 5px var(--gold),0 0 40px rgba(243,198,79,.6);transform:scale(1.02)}
+.opt.win::after{content:"★ Riktig";position:absolute;top:8px;right:14px;font-size:14px;font-weight:800;color:#8a5a00}
+.qfoot{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-weight:700;font-size:clamp(16px,1.4vw,20px)}
+.qfoot b{font-family:var(--disp);font-weight:400;color:var(--gold);font-size:1.3em}
+.pill{background:rgba(42,6,18,.75);padding:6px 16px;border-radius:999px}
+.estbig{flex:1;display:grid;place-items:center;text-align:center;font-family:var(--disp);font-size:clamp(26px,3vw,46px);color:var(--muted)}
+.answer{font-family:var(--disp);font-size:clamp(52px,8.5vw,128px);color:var(--gold);line-height:1;text-shadow:0 0 30px rgba(243,198,79,.4)}
+.guesses{display:grid;gap:8px;max-width:760px;width:100%}
+.guess{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--panel);border-radius:12px;padding:10px 16px;font-size:clamp(16px,1.6vw,22px);font-weight:700}
+.guess.w{background:var(--gold);color:#3a2300}
+.guess span:last-child{font-variant-numeric:tabular-nums}
+.lit{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;background:rgba(42,6,18,.72);border-radius:18px;padding:10px 18px}
+.lit .row{gap:4px;align-items:flex-end}
+.lit p{margin:0;font-weight:700}
+.lit p b{font-family:var(--disp);font-weight:400;color:var(--gold);font-size:1.5em}
+</style>
+
+<style>
+/* Storskjerm: poengtavle og finale */
+.board{flex:1;display:grid;gap:clamp(14px,2vw,22px);align-content:start}
+.board h1{font-size:clamp(34px,4.2vw,64px)}
+.ranks{display:grid;gap:8px}
+.rk{display:grid;grid-template-columns:2.4em minmax(0,14em) minmax(0,1fr) 5em;gap:14px;align-items:center;font-weight:800;font-size:clamp(17px,1.7vw,26px)}
+.rk .p{font-family:var(--disp);font-weight:400;color:var(--muted)}
+.rk .bar{height:clamp(16px,1.8vw,26px);border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.rk .bar i{display:block;height:100%;border-radius:999px;background:repeating-linear-gradient(-45deg,#fff6ef 0 10px,#e2001a 10px 20px);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.rk .s{text-align:right;font-variant-numeric:tabular-nums}
+.rk .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:640px){.rk{grid-template-columns:2em minmax(0,1fr) 4.5em}.rk .bar{display:none}}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.4vw,32px);align-items:end;max-width:900px;width:100%;margin:0 auto}
+.pod{display:grid;gap:6px;justify-items:center;text-align:center}
+.pod .nm{font-weight:800;font-size:clamp(17px,2vw,30px);overflow-wrap:anywhere}
+.pod .sc{font-weight:700;color:var(--muted)}
+.gift{margin-top:30px;position:relative;width:100%;border-radius:10px;background:var(--g);display:grid;place-items:center;box-shadow:inset 0 -10px 0 rgba(0,0,0,.15)}
+.gift::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:16%;margin-left:-8%;background:var(--r)}
+.gift::after{content:"";position:absolute;left:0;right:0;top:22%;height:12%;background:var(--r)}
+.gift .bow{position:absolute;top:-30px;left:50%;width:70px;margin-left:-35px}
+.gift span{position:relative;z-index:1;font-family:var(--disp);font-size:clamp(30px,4vw,56px);width:1.6em;height:1.6em;border-radius:50%;display:grid;place-items:center;background:var(--paper);color:var(--wine)}
+.field{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 6px;max-width:1000px;margin:0 auto;max-height:24vh;overflow:hidden}
+.thanks{display:grid;justify-items:center;gap:6px;text-align:center}
+.thanks .big{font-family:var(--disp);font-size:clamp(28px,3.4vw,52px);line-height:1.05}
+.thanks .big b{color:var(--gold);font-weight:400}
+</style>
+
+<style>
+/* Fasit og PIN */
+.sheet{position:fixed;inset:0;background:rgba(20,2,8,.82);display:grid;place-items:center;padding:16px;z-index:8}
+.sheet>div{background:var(--panel);border-radius:20px;width:min(900px,100%);max-height:90vh;overflow:auto;padding:22px;display:grid;gap:14px;border:1px solid var(--line)}
+.fq{display:grid;grid-template-columns:2em minmax(0,1fr) minmax(0,15em);gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+@media (max-width:640px){.fq{grid-template-columns:2em minmax(0,1fr)}.fq select,.fq input{grid-column:2}}
+.fq select,.fq input,.pin input{background:var(--deep);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px;width:100%}
+.vf{display:inline-block;font-size:12px;font-weight:800;background:rgba(243,198,79,.18);color:var(--gold);border-radius:6px;padding:1px 7px;margin-left:6px;white-space:nowrap}
+.pin{max-width:380px;margin:0 auto;background:var(--panel);border-radius:20px;padding:22px;display:grid;gap:12px;border:1px solid var(--line)}
+</style>
+
+<style>
+/* Mobil */
+.ph{max-width:520px;margin:0 auto;width:100%;flex:1;display:flex;flex-direction:column;gap:16px}
+.ph h1{font-size:clamp(30px,8.5vw,42px)}
+.ph .card{background:var(--panel);border-radius:18px;padding:18px;display:grid;gap:12px;border:1px solid var(--line)}
+.ph label{font-weight:700;color:var(--muted);font-size:15px}
+.ph input{width:100%;background:var(--deep);border:1.5px solid var(--line);border-radius:12px;padding:14px;font-size:18px}
+.ph .cta{width:100%}
+.mid{flex:1;display:grid;place-items:center;align-content:center;text-align:center;gap:12px}
+.big{font-family:var(--disp);font-size:clamp(32px,9vw,48px);line-height:1.05}
+.pq{font-weight:800;font-size:clamp(19px,5vw,24px);line-height:1.3}
+.pmeta{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:var(--muted)}
+.pmeta .timer{font-size:30px}
+.ribbon{height:10px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden}
+.ribbon i{display:block;height:100%;width:100%;background:repeating-linear-gradient(-45deg,#fff6ef 0 8px,#e2001a 8px 16px);transition:width .25s linear}
+.pbtns{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;flex:1;align-content:end}
+.pb{position:relative;border-radius:16px;min-height:clamp(64px,11vh,96px);padding:10px 14px;background:var(--paper);color:var(--wine);font-weight:800;font-size:17px;line-height:1.2;display:flex;align-items:center;gap:12px;text-align:left;border-bottom:6px solid var(--c);transition:transform .12s,opacity .2s,background .2s}
+.pb .orn{width:46px}
+.pb:active{transform:scale(.98)}
+.pb.dim{opacity:.3}
+.pb.pick{background:var(--c);color:#fff;box-shadow:0 0 0 3px var(--paper)}
+.verdict{font-family:var(--disp);font-size:clamp(46px,14vw,76px);line-height:1}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.stat,.ph .card.stat{display:flex;justify-content:space-around;gap:10px;text-align:center}
+.stat b{display:block;font-family:var(--disp);font-weight:400;font-size:32px;color:var(--gold)}
+.sway{animation:sw 3s ease-in-out infinite;transform-origin:50% 0}
+@keyframes sw{50%{transform:rotate(4deg)}}
+.small{font-size:13px;color:var(--muted);text-align:center;margin:0}
+.gift-lys{display:flex;align-items:center;gap:12px;background:rgba(243,198,79,.12);border:1px solid rgba(243,198,79,.4);border-radius:16px;padding:10px 16px;text-align:left;font-weight:700}
+</style>
+
+<div class="snow" id="snow" aria-hidden="true"></div>
+<div class="garland" id="gar" aria-hidden="true"></div>
+<div class="land" id="land" aria-hidden="true"></div>
+<div id="app"><div class="boot">Kobler til julequizen …</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+/* ================= Innhold ================= */
+const Q=[
+ {q:'Hva heter hovedstaden i Belarus?',a:['Minsk','Kyiv','Beograd','Bratislava']},
+ {q:'Øyunn Krogh ble først kjent som vinneren av hvilket tv-program?',a:['Norges Tøffeste','Norges Dummeste','Sommerhytta','Fjellhytta']},
+ {q:'Hvem har en podkast hvor de «redder forholdet»?',a:['Linnea Myhre og Emil Gukild','Catrin og Steinar Sagen','Thomas og Anette Numme','Marit Bjørgen og Fred Børre Lundberg']},
+ {q:'Hva er «struts» på engelsk?',a:['Ostrich','Stroots','Emu','Scarecrow']},
+ {q:'Hvilken brus er Norges mest solgte (31,2 % av markedet)?',a:['Solo Super','Coca-Cola zero sugar','Coca-Cola','Pepsi Max']},
+ {q:'Hva slags fisk er Nemo i «Finding Nemo»?',a:['Guppy','Klovnefisk','Neontetra','Papegøyefisk']},
+ {q:'Hvor mange ganger i året er det soloppgang på Nordpolen?',a:['1','2','183','365']},
+ {q:'Hvor mange prosent av Norges 14 340 jordmødre er menn? (ifølge utdanning.no)',a:['0 %','0,1 %','1 %','10 %']},
+ {q:'Hva heter den fugleaktige bestevennen til Fantorangen, med det lange nebbet?',a:['Tante Liss','Daidalos','Fantus','Pivi']},
+ {q:'Hvilken tresort er den mest tallrike i Norge?',a:['Bjørk','Gran','Furu','Eik']},
+ {q:'Hva hadde skipet som kom til Bjørgvin i 1349 med seg?',a:['Harald Hårfagre','Norges kongekrone','Svartedauden','Heimskringla']},
+ {q:'Hva heter jentegruppa bak hits som «Gabriella», «Gnarly» og «Touch»?',a:['KATSEYE','HUNTR/X','Uld','Blackpink']},
+ {q:'Hvilken norsk dagsavis har holdt det gående siden 1767, og er dermed den eldste som fremdeles gis ut?',a:['Dagbladet','Aftenposten','Adresseavisen','Nationen']},
+ {q:'Hva ville Mayoo Indiran finne på Paradise Hotel i 2016?',a:['En kvinne som ikke tar seg selv så høyt','En kvinne med stein i nesa','En kvinne som er mor til sine barn','En kvinne å avslutte livet med']},
+ {q:'Hvilket år ble iPhone, og dermed den moderne smarttelefonen, lansert?',a:['2004','2007','2009','2011']},
+ {q:'Hva slags produkt er Prime, som ble lansert i 2022 av Logan Paul og KSI?',a:['Gamingkonsoll','Strømmetjeneste','Videoredigeringsapp','Drikk']},
+ {q:'Hvem spilte Ken i filmen «Barbie» fra 2023?',a:['Ryan Gosling','Timothée Chalamet','Michael Cera','Benedict Cumberbatch']},
+ {q:'Hvor mange av de fire medlemmene i deLillos heter Lars?',a:['1','2','3','4']},
+ {q:'Hva heter Europas høyeste fjell?',a:['Zugspitze','Matterhorn','Mont Blanc','Elbrus']},
+ {q:'Norge har mange øyer, holmer og skjær. Men nøyaktig hvor mange? Den som gjetter nærmest, får poeng!',est:1}
+];
+const L='ABCD';
+const AC=['#e2001a','#1f7a4d','#d9a21b','#d94f8f'];
+
+/* ================= Grafikk ================= */
+const R=(a,b)=>a+Math.random()*(b-a);
+const f1=n=>n.toFixed(1);
+const orn=i=>`<svg class="orn" viewBox="0 0 44 52" aria-hidden="true"><defs><radialGradient id="og${i}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="${AC[i]}"/><stop offset="1" stop-color="${AC[i]}" stop-opacity="1"/></radialGradient><linearGradient id="oc${i}" x1="0" x2="1"><stop offset="0" stop-color="#b8892e"/><stop offset=".5" stop-color="#f6dc8e"/><stop offset="1" stop-color="#a8791f"/></linearGradient></defs><path d="M22 0c-3 0-4 2.5-2.6 4.5M22 0c3 0 4 2.5 2.6 4.5" stroke="#c9a24a" stroke-width="1.4" fill="none"/><rect x="15.5" y="5" width="13" height="8.5" rx="2" fill="url(#oc${i})"/><path d="M16 8h12M16 10.5h12" stroke="#8a6418" stroke-width=".7" opacity=".6"/><circle cx="22" cy="33" r="18.5" fill="${AC[i]}"/><circle cx="22" cy="33" r="18.5" fill="url(#og${i})"/><path d="M5 30q17 7 34 0" stroke="rgba(255,246,239,.55)" stroke-width="1.6" fill="none" stroke-dasharray="1.5 3" stroke-linecap="round"/><path d="M10.5 26.5a13 13 0 0 1 8.5-9" stroke="rgba(255,255,255,.75)" stroke-width="3" fill="none" stroke-linecap="round"/><text x="22" y="41" text-anchor="middle" font-family="'Lilita One','Arial Black',sans-serif" font-size="20" fill="#fff" stroke="rgba(58,7,22,.35)" stroke-width=".8" paint-order="stroke">${L[i]}</text></svg>`;
+const star8=(cx,cy,r,fill)=>{let p=[];for(let i=0;i<16;i++){const rr=i%2?r*.42:r,a=(i*22.5-90)*Math.PI/180;p.push(f1(cx+rr*Math.cos(a))+','+f1(cy+rr*Math.sin(a)))}return `<polygon points="${p.join(' ')}" fill="${fill}"/>`};
+const STAR=`<svg viewBox="0 0 24 24" aria-hidden="true">${star8(12,12,11,'#f3c64f')}${star8(12,12,4.5,'#fff3c4')}</svg>`;
+/* et lite lys: lit = tent, d = forsinkelse for tenning */
+function candle(lit,h=34,d=0,body='#fff6ef'){
+  const w=10,H=h+26;
+  return `<svg class="cnd ${lit==='ignite'?'light':''}" style="--d:${d}s" width="${w+16}" height="${H}" viewBox="0 0 ${w+16} ${H}" aria-hidden="true">${lit?`<circle class="halo" cx="${(w+16)/2}" cy="11" r="13" fill="url(#chalo)"/><path class="fl" d="M${(w+16)/2} 1C${(w+16)/2+4.5} 8 ${(w+16)/2+4.5} 15 ${(w+16)/2} 17C${(w+16)/2-4.5} 15 ${(w+16)/2-4.5} 8 ${(w+16)/2} 1Z" fill="url(#cflame)"/>`:''}<path d="M${(w+16)/2} 15v5" stroke="#2a0612" stroke-width="1.3"/><rect x="8" y="20" width="${w}" height="${h}" rx="2" fill="${body}"/><rect x="${8+w-3}" y="20" width="3" height="${h}" fill="#000" opacity=".12"/><path d="M8 24q2-1 3 2v6" stroke="${body}" stroke-width="2" fill="none" opacity=".8"/><ellipse cx="${(w+16)/2}" cy="${H-3}" rx="${w/2+5}" ry="3" fill="#e9c46a"/></svg>`;
+}
+const SVGDEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="cflame" cx="50%" cy="72%" r="65%"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#ffd977"/><stop offset="1" stop-color="#f08a24"/></radialGradient><radialGradient id="chalo"><stop offset="0" stop-color="#ffd98a" stop-opacity=".55"/><stop offset=".5" stop-color="#ffc35c" stop-opacity=".18"/><stop offset="1" stop-color="#ffc35c" stop-opacity="0"/></radialGradient></defs></svg>`;
+const TREE=`<svg viewBox="0 0 120 140" aria-hidden="true"><path d="M60 14 82 46H70L92 78H78L102 112H18L42 78H28L50 46H38Z" fill="#1f7a4d"/><path d="M60 14 82 46H70L92 78H78L102 112H60Z" fill="#17603c"/><path d="M40 52q20 10 40-4M32 86q28 14 56-6" stroke="#f3c64f" stroke-width="2.5" fill="none" stroke-dasharray="1 5" stroke-linecap="round"/><circle cx="52" cy="62" r="4.5" fill="#e2001a"/><circle cx="70" cy="70" r="4" fill="#f9cfe3"/><circle cx="44" cy="96" r="4.5" fill="#f3c64f"/><circle cx="66" cy="100" r="4.5" fill="#e2001a"/><circle cx="84" cy="94" r="4" fill="#f9cfe3"/><rect x="53" y="112" width="14" height="12" fill="#7a3b1c"/>${star8(60,10,9,'#f3c64f')}<rect x="16" y="116" width="22" height="18" rx="2" fill="#e2001a"/><rect x="25" y="116" width="4" height="18" fill="#f3c64f"/><rect x="84" y="120" width="20" height="14" rx="2" fill="#f9cfe3"/><rect x="92" y="120" width="4" height="14" fill="#e2001a"/></svg>`;
+const BOW='<svg class="bow" viewBox="0 0 70 34" aria-hidden="true"><path d="M35 26C24 6 6 2 4 12s14 16 31 14zM35 26C46 6 64 2 66 12S52 28 35 26z" fill="var(--r)"/><circle cx="35" cy="25" r="6" fill="var(--r)" stroke="rgba(0,0,0,.2)"/></svg>';
+
+/* granbar: én path per kvist, nåler som korte streker */
+function twig(x,y,ang,len,nd){
+  const a=ang*Math.PI/180,dx=Math.cos(a),dy=Math.sin(a);let d=`M${f1(x)} ${f1(y)}l${f1(dx*len)} ${f1(dy*len)}`;
+  const n=Math.floor(len/3.2);
+  for(let i=1;i<n;i++){const t=i/n,px=x+dx*len*t,py=y+dy*len*t,ln=nd*(1-.5*t)*R(.85,1.15);
+    for(const s of[-1,1]){const na=a+s*R(.85,1.05);d+=`M${f1(px)} ${f1(py)}l${f1(Math.cos(na)*ln)} ${f1(Math.sin(na)*ln)}`}}
+  return d;
+}
+function decorate(){
+  const small=innerWidth<700;
+  document.getElementById('snow').innerHTML=Array.from({length:small?24:50},()=>{const s=R(2,6.5);return `<i style="left:${R(0,100)}%;width:${s}px;height:${s}px;opacity:${R(.3,.85).toFixed(2)};--dx:${R(-6,6).toFixed(1)}vw;animation-duration:${R(9,21).toFixed(1)}s;animation-delay:-${R(0,20).toFixed(1)}s"></i>`}).join('');
+  /* granlenke langs toppen */
+  const W=1400,cy=x=>{const t=(x%350)/350;return 4+64*t*(1-t)};
+  let dark='',lite='';
+  for(let x=-10;x<W+10;x+=9){const y=cy(x);dark+=twig(x,y-2,R(20,160),R(26,42),8);if(Math.random()<.7)lite+=twig(x+4,y+2,R(55,125),R(18,30),6.5)}
+  let g=`<svg viewBox="0 0 ${W} 92" preserveAspectRatio="xMidYMin slice"><defs><radialGradient id="bh"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs>`;
+  g+=`<path d="${dark}" stroke="#123a29" stroke-width="1.7" stroke-linecap="round" fill="none"/><path d="${lite}" stroke="#2b7252" stroke-width="1.4" stroke-linecap="round" fill="none"/>`;
+  let pathW='M0 '+f1(cy(0));for(let x=8;x<=W;x+=8)pathW+=` L${x} ${f1(cy(x))}`;
+  g+=`<path d="${pathW}" stroke="#1a0309" stroke-width="1.6" fill="none" opacity=".8"/>`;
+  const cols=['#ff3b4e','#f3c64f','#f9cfe3','#6fe0a0','#fff6ef'];
+  for(let i=0,x=20;x<W;x+=44,i++){const y=cy(x)+16;g+=`<g class="bulb" style="animation-delay:${(i%6)*.4}s"><circle cx="${x}" cy="${y+8}" r="14" fill="url(#bh)" opacity=".55"/><rect x="${x-3}" y="${y-2}" width="6" height="6" rx="1" fill="#c9a24a"/><ellipse cx="${x}" cy="${y+9}" rx="5.5" ry="7.5" fill="${cols[i%5]}"/><ellipse cx="${x-1.8}" cy="${y+6}" rx="1.6" ry="2.6" fill="#fff" opacity=".7"/></g>`}
+  for(const [x,c] of [[175,'#e2001a'],[700,'#e2001a'],[1225,'#e2001a'],[440,'#f3c64f'],[960,'#f3c64f']]){const y=cy(x)+4;for(let k=0;k<3;k++){const a=k*2.1+.4;g+=`<circle cx="${f1(x+5*Math.cos(a))}" cy="${f1(y+5*Math.sin(a))}" r="4.4" fill="${c}"/><circle cx="${f1(x+5*Math.cos(a)-1.3)}" cy="${f1(y+5*Math.sin(a)-1.5)}" r="1.2" fill="#fff" opacity=".7"/>`}}
+  document.getElementById('gar').innerHTML=g+'</svg>';
+  /* landskap med detaljerte graner */
+  const fir=(x,base,h)=>{const tiers=5;let o='',snow='';
+    for(let i=0;i<tiers;i++){const top=base-h+i*h*.17,bot=top+h*.3,hw=h*(.12+i*.075);let pts=`${f1(x)},${f1(top)} `;
+      const teeth=4+i;for(let k=0;k<=teeth;k++){const px=x+hw-(2*hw*k/teeth),py=bot+(k%2?-h*.04:0);pts+=`${f1(px)},${f1(py)} `}
+      o+=`<polygon points="${pts}" fill="#123f2c"/><polygon points="${f1(x)},${f1(top)} ${f1(x+hw)},${f1(bot)} ${f1(x)},${f1(bot)}" fill="#1b5a3e" opacity=".9"/>`;
+      snow+=`M${f1(x-hw*.95)} ${f1(bot-1)} Q${f1(x-hw*.5)} ${f1(bot-h*.05)} ${f1(x-hw*.1)} ${f1(bot-2)}`}
+    return o+`<path d="${snow}" stroke="#fbeef2" stroke-width="${f1(h*.035)}" stroke-linecap="round" fill="none"/><rect x="${f1(x-h*.035)}" y="${f1(base-h*.06)}" width="${f1(h*.07)}" height="${f1(h*.08)}" fill="#4a2312"/>`};
+  let land=`<svg viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice"><defs><radialGradient id="moon"><stop offset=".55" stop-color="#fff6ef"/><stop offset=".6" stop-color="#fff6ef" stop-opacity=".25"/><stop offset="1" stop-color="#fff6ef" stop-opacity="0"/></radialGradient><radialGradient id="win"><stop offset="0" stop-color="#ffd66b" stop-opacity=".8"/><stop offset="1" stop-color="#ffd66b" stop-opacity="0"/></radialGradient></defs>`;
+  land+=`<circle cx="1080" cy="40" r="40" fill="url(#moon)"/><path d="M0 105 Q180 55 400 98 T820 86 T1200 78 V170 H0Z" fill="#6b1736"/>`;
+  for(const [x,h] of [[60,70],[118,52],[560,46],[1010,62],[1080,48],[1150,78]])land+=fir(x,128,h);
+  land+=`<path d="M0 128 Q260 96 520 124 T1000 112 T1200 118 V170 H0Z" fill="#fbeef2"/><path d="M0 140 Q300 118 600 138 T1200 132" stroke="#f0dbe2" stroke-width="2" fill="none"/>`;
+  land+=`<g transform="translate(820 92)"><circle cx="20" cy="41" r="26" fill="url(#win)"/><rect x="0" y="22" width="70" height="44" fill="#b3123a"/><path d="M0 30h70M0 38h70M0 46h70M0 54h70" stroke="#9c0f31" stroke-width="1"/><path d="M-8 24 35 -6 78 24Z" fill="#3a0716"/><path d="M-8 24 35 -6 78 24 70 24 35 0 0 24Z" fill="#fff6ef"/><rect x="50" y="-4" width="9" height="16" fill="#3a0716"/><rect x="48" y="-6" width="13" height="4" fill="#fff6ef"/><rect x="12" y="33" width="16" height="15" fill="#ffd66b"/><path d="M20 33v15M12 40.5h16" stroke="#b3123a" stroke-width="1.5"/><rect x="42" y="38" width="14" height="28" fill="#3a0716"/><circle cx="53" cy="52" r="1.2" fill="#e9c46a"/><path d="M38 38q11-5 22 0" stroke="#1f7a4d" stroke-width="3" fill="none"/></g>`;
+  for(const [x,h] of [[250,96],[700,80],[940,58],[160,60]])land+=fir(x,150,h);
+  land+=`<g transform="translate(330 130)"><rect width="34" height="26" rx="2" fill="#e2001a"/><rect x="14" width="6" height="26" fill="#f3c64f"/><path d="M17 0c-6-8-14-6-12-1s8 2 12 1c4 1 10 4 12-1s-6-7-12 1" fill="#f3c64f"/><rect x="40" y="8" width="26" height="18" rx="2" fill="#f9cfe3"/><rect x="50" y="8" width="6" height="18" fill="#e2001a"/></g>`;
+  document.getElementById('land').innerHTML=land+'</svg>';
+}
+decorate();
+document.body.insertAdjacentHTML('afterbegin',SVGDEFS);
+
+/* ================= Hjelpere ================= */
+const app=document.getElementById('app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n).toLocaleString('nb-NO');
+const $=id=>document.getElementById(id);
+const sget=(k,s=localStorage)=>{try{return s.getItem(k)}catch(e){return null}};
+const sset=(k,v,s=localStorage)=>{try{s.setItem(k,v)}catch(e){}};
+const sdel=(k,s=localStorage)=>{try{s.removeItem(k)}catch(e){}};
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}
+const JOIN_URL=location.origin+location.pathname;
+const EST=i=>!!Q[i].est;
+
+/* ================= Kontakt med serveren ================= */
+let pid=sget('jq-pid');if(!pid){pid=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');sset('jq-pid',pid)}
+const LEADER=location.hash==='#leder';
+const pin=()=>sget('jq-pin',sessionStorage)||'';
+async function call(op,body,q=''){
+  const r=await fetch('/api?op='+op+q,{method:body?'POST':'GET',headers:{'content-type':'application/json','x-leader-pin':pin()},body:body?JSON.stringify(body):undefined,cache:'no-store'});
+  const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.error||String(r.status));e.status=r.status;throw e}return j;
+}
+
+/* ================= Tilstand ================= */
+let S=null,me=null,P={},keys=null,deadline=0,lastKey='',tick=null,showFasit=false,netErr=0,busy=false;
+async function poll(){
+  try{
+    if(LEADER){const j=await call('leader');S=j.state;P=j.players||{};if(!showFasit)keys=j.keys}
+    else{const j=await call('state',null,'&pid='+pid);S=j.state;me=j.me}
+    if(S)deadline=Date.now()+S.remaining;
+    netErr=0;render();
+  }catch(e){
+    if(e.status===401){sdel('jq-pin',sessionStorage);pinScreen('Feil PIN-kode.');return}
+    if(e.status===503){pinScreen('PIN er ikke satt opp på Netlify ennå (miljøvariabelen LEADER_PIN).');return}
+    if(++netErr===3)toast('Mistet kontakten med quizen. Prøver igjen …');
+  }
+  setTimeout(poll,1100);
+}
+const left=()=>Math.max(0,(deadline-Date.now())/1000);
+const answered=()=>!!(me&&S&&me.a&&me.a[S.qi]!=null);
+function screenKey(){
+  if(!S)return 'none';
+  if(LEADER)return ['L',S.sid,S.phase,S.qi,showFasit].join('-');
+  return ['P',S.sid,S.phase,S.qi,!!me,answered()].join('-');
+}
+function render(force){
+  const k=screenKey();
+  if(!force&&k===lastKey){live();return}
+  lastKey=k;clearInterval(tick);tick=null;
+  LEADER?renderLeader():renderPlayer();
+  live();
+  tick=setInterval(()=>{const t=Math.ceil(left());document.querySelectorAll('[data-left]').forEach(e=>e.textContent=t);
+    const cd=$('cd');if(cd&&S){const tot=EST(S.qi)?40:30;cd.style.setProperty('--p',(left()/tot*100).toFixed(1));cd.classList.toggle('out',left()<=0)}
+    const tb=$('ptb');if(tb&&S){const tot=EST(S.qi)?40:30;tb.style.width=(left()/tot*100)+'%'}
+    if(!LEADER&&S&&S.phase==='q'&&left()<=0&&!answered()){document.querySelectorAll('.pb,#ef button').forEach(x=>x.disabled=true);const st=$('pst');if(st)st.textContent='Tiden er ute.'}
+  },250);
+}
+const lysPill=n=>`<span class="lys">${candle(true,22)}<span><b>${fmt(n)}</b> lys tent for Redd Barna</span></span>`;
+function candleRow(n,cap,ignite){const k=Math.min(n,cap);let s='';for(let i=0;i<k;i++)s+=candle(ignite?'ignite':true,30,ignite?(i*.12).toFixed(2):0);return s}
+function drawQR(id,size){
+  const el=$(id);if(!el)return;el.innerHTML='';
+  if(typeof QRCode==='undefined'){el.innerHTML='<span style="color:#3a0716;font-size:12px">QR-koden lastes ikke</span>';return}
+  new QRCode(el,{text:JOIN_URL,width:size,height:size,colorDark:'#3a0716',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+}
+const top=mini=>`<header class="top"><div class="brand">${STAR}Julequiz 2026</div>${mini?`<div class="jm"><div class="qr" id="qrm"></div><div>Bli med<br><span style="font-weight:600">skann koden</span></div></div>`:''}</header>`;
+const boardStrip=b=>(b||[]).slice(0,5).map(x=>`<span class="pill"><b style="font-size:1em">${x.p}.</b> ${esc(x.n)} · ${fmt(x.s)}</span>`).join('');
+const answerText=(qi,r)=>EST(qi)?fmt(r.k):`${L[r.k]}: ${esc(Q[qi].a[r.k])}`;
+
+/* ================= Quizleder ================= */
+function pinScreen(msg){
+  app.innerHTML=`<div class="wrap"><div class="boot"><form class="pin" id="pf"><h2 style="font-size:30px">Quizleder</h2><label for="pinv" class="muted">Skriv inn PIN-koden for å legge inn fasit og starte quizen</label><input id="pinv" type="password" autocomplete="off" autocapitalize="none" spellcheck="false"><button class="cta" type="submit">Åpne</button>${msg?`<p class="small">${esc(msg)}</p>`:''}</form></div></div>`;
+  $('pf').onsubmit=e=>{e.preventDefault();sset('jq-pin',$('pinv').value.trim(),sessionStorage);lastKey='';poll()};
+}
+async function lead(body,okMsg){if(busy)return;busy=true;try{await call('leader',body);if(okMsg)toast(okMsg);lastKey=''}catch(e){toast(e.message)}busy=false}
+const keysSet=()=>Array.isArray(keys)?keys.filter(v=>v!==null&&v!==''&&Number.isFinite(Number(v))).length:0;
+let confirmWipe=0;
+function renderLeader(){
+  if(!S||S.phase==='final'&&false){}
+  const ph=S?S.phase:'none',qi=S?S.qi:0;
+  let h='';
+  if(!S){
+    h=`${top()}<div class="boot"><div style="display:grid;gap:18px;justify-items:center">${TREE.replace('<svg','<svg class="sway" style="width:150px;height:auto"')}<h1 style="font-size:clamp(38px,5vw,68px)">Klar for julequiz?</h1><p class="lead">Legg inn fasiten, og åpne lobbyen. Når alle er med, trykker du Start, og så går quizen av seg selv.</p><div class="row" style="justify-content:center"><button class="ghost" id="fas">Fasit (${keysSet()} av ${Q.length})</button><button class="cta" id="open">Åpne lobbyen</button></div></div></div>`;
+  }else if(ph==='lobby'){
+    const ready=keysSet()===Q.length;
+    h=`${top()}<main class="lobby">
+      <section class="tag"><b>Skann og bli med</b><div class="qr" id="qr"></div><p style="font-weight:700">Pek mobilkameraet mot koden</p><p class="url">${esc(JOIN_URL)}</p></section>
+      <section class="who"><h1>Velkommen til <em>julequiz!</em></h1>
+        <div class="promise"><span class="row" style="gap:2px;flex:none">${candle(true,30)}${candle(true,38)}${candle(true,30)}</span><p>Hvert riktig svar tenner et lys for Redd Barna<span>Spørsmålene er fra Redd Barnas nyttårsquiz 2026, og kjøpet støtter arbeidet deres for barn.</span></p></div>
+        <p class="lead">${Q.length} spørsmål, 30 sekunder på hvert. Riktig svar gir 500 til 1000 poeng, og jo raskere du svarer, desto flere får du.</p>
+        <div class="count"><b id="pc">0</b> er med</div>
+        <div class="chips" id="chips"></div>
+        <div class="row"><button class="cta" id="start" ${ready?'':'disabled'}>Start quizen</button><button class="ghost" id="fas">Fasit (${keysSet()} av ${Q.length})</button><button class="ghost" id="open">Ny økt</button></div>
+        ${ready?'':'<p class="credit">Fyll inn fasiten for alle spørsmålene før du starter. Ikke del skjermen mens du gjør det.</p>'}
+      </section></main>`;
+  }else if(ph==='q'){
+    const q=Q[qi];
+    h=`${top(1)}<main class="qv">
+      <div class="qmeta"><span>Spørsmål ${qi+1} av ${Q.length}</span><span class="clock"><span class="timer" data-left>${Math.ceil(left())}</span><span class="candle" id="cd"><span class="wax"><i class="flame"></i></span><span class="plate"></span></span></span></div>
+      <h1 class="qt">${esc(q.q)}</h1>
+      ${q.est?'<div class="estbig">Skriv inn tallet ditt på mobilen</div>':`<div class="opts">${q.a.map((a,i)=>`<div class="opt" style="--c:${AC[i]}">${orn(i)}<span>${esc(a)}</span></div>`).join('')}</div>`}
+      <div class="qfoot"><span class="pill"><b id="ac">0</b> av <b id="pc">0</b> har svart</span>${lysPill(S.lights)}<button class="ghost" id="adv">Vis svaret nå</button></div></main>`;
+  }else if(ph==='reveal'){
+    const q=Q[qi],r=S.revealed[qi]||{},nl=r.nl||0;
+    const litBox=`<div class="lit"><span class="row">${candleRow(nl,24,true)}</span><p>${nl?`<b>+${nl}</b> ${nl===1?'nytt lys':'nye lys'} tent for Redd Barna`:'Ingen nye lys denne gangen'} <span class="muted">· ${fmt(S.lights)} totalt</span></p></div>`;
+    const nextTxt=qi+1<Q.length?'Neste spørsmål om':'Resultatet om';
+    if(q.est){
+      h=`${top(1)}<main class="qv" style="align-items:center;text-align:center">
+        <div class="qmeta" style="width:100%"><span>Spørsmål ${qi+1} av ${Q.length}</span><span>${nextTxt} <span data-left>${Math.ceil(left())}</span> s</span></div>
+        <h1 class="qt" style="font-size:clamp(22px,2.4vw,36px)">${esc(q.q)}</h1>
+        <div class="answer">${fmt(r.k)}</div>
+        <div class="guesses">${(r.top||[]).map((g,i)=>`<div class="guess ${g.w?'w':''}"><span>${g.w?'★':i+1+'.'}</span><span style="text-align:left;overflow-wrap:anywhere">${esc(g.n)}</span><span>${fmt(g.g)} <small>(±${fmt(g.d)})</small></span></div>`).join('')||'<p class="muted">Ingen gjettet.</p>'}</div>
+        ${litBox}<button class="ghost" id="adv">Neste nå</button></main>`;
+    }else{
+      const d=r.dist||[0,0,0,0],mx=Math.max(1,...d);
+      h=`${top(1)}<main class="qv">
+        <div class="qmeta"><span>Spørsmål ${qi+1} av ${Q.length}</span><span>${nextTxt} <span data-left>${Math.ceil(left())}</span> s</span></div>
+        <h1 class="qt">${esc(q.q)}</h1>
+        <div class="opts">${q.a.map((a,i)=>`<div class="opt ${i===r.k?'win':'dim'}" style="--c:${AC[i]}">${orn(i)}<span>${esc(a)}</span><span class="n">${d[i]}</span><i class="fill" data-w="${d[i]/mx*100}"></i></div>`).join('')}</div>
+        <div class="qfoot">${litBox}<span class="row">${boardStrip(S.board)}</span><button class="ghost" id="adv">Neste nå</button></div></main>`;
+    }
+  }else if(ph==='final'){
+    const t=S.board||[],ord=[1,0,2],hgt=[200,150,115],gc=[['#e2001a','#f3c64f'],['#1f7a4d','#f9cfe3'],['#d94f8f','#fff6ef']];
+    h=`${top()}<main class="board" style="text-align:center">
+      <div class="thanks"><div class="big">Sammen tente vi <b>${fmt(S.lights)}</b> lys for Redd Barna</div><div class="field">${candleRow(S.lights,160,true)}</div></div>
+      <div class="podium">${ord.map(i=>t[i]?`<div class="pod"><span class="nm">${esc(t[i].n)}</span><span class="sc">${fmt(t[i].s)} poeng</span><div class="gift" style="height:min(${hgt[i]}px,${[24,18,14][i]}vh);--g:${gc[i][0]};--r:${gc[i][1]}">${BOW}<span>${t[i].p}</span></div></div>`:'<div></div>').join('')}</div>
+      <p class="credit" style="margin:0 auto">God jul og godt nytt år! Spørsmålene er fra Redd Barnas nyttårsquiz 2026.</p>
+      <div class="row" style="justify-content:center"><button class="ghost" id="open">Ny økt</button><button class="ghost" id="wp">Slett deltakerdata</button></div></main>`;
+  }
+  app.innerHTML=`<div class="wrap">${h}</div>${showFasit?fasitHTML():''}`;
+  const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
+  on('open',()=>lead({open:true},'Lobbyen er åpen.'));
+  on('start',()=>lead({start:true}));
+  on('adv',()=>lead({advance:true}));
+  on('fas',()=>{showFasit=true;render(true)});
+  on('wp',()=>{if(!confirmWipe){confirmWipe=1;toast('Trykk «Slett deltakerdata» en gang til for å slette kallenavn og svar.');setTimeout(()=>confirmWipe=0,4000);return}lead({wipe:true},'Deltakerdata er slettet.')});
+  if(showFasit)bindFasit();
+  drawQR('qr',320);drawQR('qrm',96);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('[data-w]').forEach(e=>e.style.width=e.dataset.w+'%')));
+}
+function fasitHTML(){
+  const k=Array.isArray(keys)?keys:[];
+  return `<div class="sheet"><div><div class="row" style="justify-content:space-between"><h2 style="font-size:30px">Fasit</h2><button class="ghost" id="fx">Lukk</button></div>
+  <p class="muted" style="margin:0">Fasiten lagres bare på serveren og vises aldri for deltakerne før svaret avsløres. Ikke del skjermen mens du fyller den inn.</p>
+  ${Q.map((q,i)=>`<div class="fq"><b>${i+1}</b><span>${esc(q.q)}</span>${q.est?`<input type="number" inputmode="numeric" min="0" step="1" data-k="${i}" value="${k[i]??''}" placeholder="Riktig tall">`:`<select data-k="${i}"><option value="">Velg riktig svar</option>${q.a.map((a,j)=>`<option value="${j}" ${k[i]===j?'selected':''}>${L[j]}: ${esc(a)}</option>`).join('')}</select>`}</div>`).join('')}
+  <div class="row"><button class="cta" id="fs">Lagre fasit</button></div></div></div>`;
+}
+function bindFasit(){
+  $('fx').onclick=()=>{showFasit=false;render(true)};
+  $('fs').onclick=async()=>{const k=Q.map(()=>null);document.querySelectorAll('[data-k]').forEach(e=>{const i=+e.dataset.k;k[i]=e.value===''?null:Math.round(Number(e.value))});
+    keys=k;showFasit=false;await lead({keys:k},`Fasiten er lagret (${keysSet()} av ${Q.length}).`);render(true)};
+}
+
+/* ================= Deltaker ================= */
+async function join(){
+  const n=($('nick').value||'').trim().slice(0,18);if(!n){$('nick').focus();return}
+  sset('jq-nick',n);
+  try{const j=await call('player',{pid,join:true,n});me=j.me;render(true)}catch(e){toast(e.message)}
+}
+async function answer(v){
+  if(!me||answered()||S.phase!=='q'||left()<=0)return;
+  const qi=S.qi;me.a={...(me.a||{}),[qi]:v};render(true);
+  try{const j=await call('player',{pid,answer:{qi,v}});me=j.me}catch(e){toast(e.message==='Svaret kom for sent'?'Svaret kom for sent.':'Svaret ble ikke lagret. Sjekk nettforbindelsen.')}
+}
+function renderPlayer(){
+  let h='';
+  const tree=(w,c='')=>TREE.replace('<svg',`<svg class="${c}" style="width:${w}px;height:auto"`);
+  if(!S)h=`<div class="mid">${tree(110,'sway')}<div class="big">Quizen er ikke åpnet ennå</div><p class="muted">Siden oppdaterer seg selv når quizlederen åpner.</p></div>`;
+  else if(!me&&S.phase==='final')h=`<div class="mid">${tree(110,'sway')}<div class="big">Quizen er ferdig</div><p class="muted">Sammen tente vi ${fmt(S.lights)} lys for Redd Barna. God jul!</p></div>`;
+  else if(!me){
+    const n=sget('jq-nick')||'';
+    h=`<div class="mid" style="flex:none;padding-top:4px">${tree(96,'sway')}<h1>Bli med på julequizen</h1></div>
+      <form class="card" id="jf"><label for="nick">Kallenavn som vises på toppen av listen</label><input id="nick" maxlength="18" autocomplete="nickname" placeholder="F.eks. Pepperkakemannen" value="${esc(n)}"><button class="cta" type="submit">Bli med</button></form>
+      <div class="gift-lys">${candle(true,26)}<span>Hvert riktig svar tenner et lys for Redd Barna.</span></div>
+      <p class="small">Vi lagrer bare kallenavnet og svarene dine i denne quizen, og de slettes etterpå.${S.phase!=='lobby'?' Quizen er i gang. Du kan hoppe inn nå.':''}</p>`;
+  }else{
+    const ph=S.phase,qi=S.qi,q=Q[qi],rk=me.rank,ml=rk?rk[2]:0;
+    if(ph==='lobby')h=`<div class="mid">${tree(120,'sway')}<div class="big">Du er med!</div><p style="font-weight:800;font-size:20px;margin:0">${esc(me.n)}</p><p class="muted">Quizen starter når quizlederen trykker Start. Spørsmålene dukker opp her.</p></div>`;
+    else if(ph==='q'){
+      const mine=me.a&&me.a[qi];
+      h=`<div class="pmeta"><span>Spørsmål ${qi+1} av ${Q.length}</span><span class="timer" data-left>${Math.ceil(left())}</span></div><div class="ribbon"><i id="ptb"></i></div>
+        <div class="pq">${esc(q.q)}</div>
+        ${q.est?(mine!=null?`<div class="mid"><div class="big">Gjetning sendt</div><p style="font-size:24px;font-weight:800;margin:0">${fmt(mine)}</p></div>`:`<form class="card" id="ef"><label for="est">Ditt beste gjett</label><input id="est" type="number" inputmode="numeric" min="0" step="1" placeholder="Skriv et tall"><button class="cta" type="submit">Send gjetning</button></form>`)
+        :`<div class="pbtns">${q.a.map((a,i)=>`<button class="pb ${mine!=null&&mine!==i?'dim':''} ${mine===i?'pick':''}" data-a="${i}" style="--c:${AC[i]}" ${mine!=null?'disabled':''}>${orn(i)}<span>${esc(a)}</span></button>`).join('')}</div>`}
+        <p class="small" id="pst">${mine!=null?'Svaret er låst. Venter på de andre …':'Trykk på svaret ditt'}</p>`;
+    }else if(ph==='reveal'){
+      const r=S.revealed[qi]||{},mine=me.a&&me.a[qi],p=rk?rk[3]:0,right=p>0;
+      h=`<div class="mid"><div class="verdict ${mine==null?'':right?'ok':'bad'}">${mine==null?'For sent!':right?'Riktig!':q.est?'Ikke nærmest':'Feil'}</div>
+        ${right?`<div class="gift-lys">${candle('ignite',34)}<span>Du tente et lys for Redd Barna</span></div>`:''}
+        <p class="muted" style="margin:0">Svaret var</p><p style="font-weight:800;font-size:22px;margin:0">${answerText(qi,r)}</p>
+        ${q.est&&mine!=null?`<p class="muted" style="margin:0">Du gjettet ${fmt(mine)}</p>`:''}
+        <div class="card stat" style="width:100%"><div><b>+${fmt(p)}</b>poeng</div><div><b>${rk?rk[0]+'.':'–'}</b>plass</div><div><b>${ml}</b>lys tent</div></div>
+        <p class="small">${fmt(S.lights)} lys tent for Redd Barna så langt · ${qi+1<Q.length?'Neste spørsmål':'Resultatet'} om <span data-left>${Math.ceil(left())}</span> s</p></div>`;
+    }else{
+      h=`<div class="mid"><div class="row" style="justify-content:center;gap:2px">${candleRow(ml,20,true)}</div><div class="big">Takk for at du var med!</div>
+        ${rk?`<div class="card stat" style="width:100%"><div><b>${rk[0]}.</b>plass av ${S.count||'?'}</div><div><b>${fmt(rk[1])}</b>poeng</div><div><b>${ml}</b>lys tent</div></div>`:''}
+        <div class="card" style="width:100%;text-align:left;gap:6px">${(S.board||[]).slice(0,5).map(x=>`<div style="display:flex;justify-content:space-between;gap:10px;font-weight:700"><span>${x.p}. ${esc(x.n)}</span><span>${fmt(x.s)}</span></div>`).join('')}</div>
+        <p class="muted">Sammen tente vi ${fmt(S.lights)} lys for Redd Barna. God jul og godt nytt år!</p></div>`;
+    }
+  }
+  app.innerHTML=`<div class="wrap"><div class="ph"><header class="top"><div class="brand" style="font-size:24px">${STAR}Julequiz 2026</div></header>${h}</div></div>`;
+  const jf=$('jf');if(jf)jf.onsubmit=e=>{e.preventDefault();join()};
+  const ef=$('ef');if(ef)ef.onsubmit=e=>{e.preventDefault();const v=Math.round(Number($('est').value));if($('est').value!==''&&isFinite(v)&&v>=0)answer(v)};
+  document.querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>answer(+x.dataset.a));
+}
+
+/* ================= Løpende oppdatering (leder) ================= */
+function live(){
+  if(!LEADER||!S)return;
+  const act=Object.entries(P);
+  const pc=$('pc');if(pc)pc.textContent=act.length;
+  const ac=$('ac');if(ac)ac.textContent=act.filter(([,p])=>p.answered).length;
+  const ch=$('chips');if(ch){const have=new Set([...ch.children].map(c=>c.dataset.id));
+    act.forEach(([id,p])=>{if(!have.has(id)){const s=document.createElement('span');s.dataset.id=id;s.textContent=p.n||'Uten navn';ch.appendChild(s)}});
+    [...ch.children].forEach(c=>{if(!act.some(([id])=>id===c.dataset.id))c.remove()})}
+}
+
+if(LEADER&&!pin())pinScreen();else poll();
+addEventListener('hashchange',()=>location.reload());
+}
+</script>
+</body>
+</html>
