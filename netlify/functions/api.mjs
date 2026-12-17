@@ -119,7 +119,7 @@ const remaining = (st) => {
   return 0;
 };
 const pub = (st) =>
-  st && { sid: st.sid, phase: st.phase, qi: st.qi, remaining: remaining(st), lights: st.lights || 0, revealed: st.revealed || {}, board: st.board || [], count: st.count || 0 };
+  st && { sid: st.sid, round: st.round || 0, phase: st.phase, qi: st.qi, remaining: remaining(st), lights: st.lights || 0, revealed: st.revealed || {}, board: st.board || [], count: st.count || 0 };
 
 export default async (req) => {
   const url = new URL(req.url);
@@ -223,6 +223,15 @@ export default async (req) => {
           if (!keysComplete(cfg && cfg.keys)) return json({ error: "Fasiten er ikke fylt ut for alle spørsmål" }, 409);
           if (!st || st.phase !== "lobby") return json({ error: "Åpne lobbyen først" }, 409);
           await store.setJSON("state", { ...st, phase: "q", qi: 0, t0: Date.now() });
+          return json({ ok: true });
+        }
+        if (b.restart) {
+          // Start samme quiz på nytt fra spørsmål 1: deltakerne beholdes, svar og poeng nullstilles
+          if (!st) return json({ error: "Åpne lobbyen først" }, 409);
+          const P = await allPlayers(store, st.sid);
+          await Promise.all(Object.keys(P).map((id) => store.setJSON("p/" + id, { ...P[id], a: {}, t: {} })));
+          await store.delete("ranks");
+          await store.setJSON("state", { ...st, phase: "lobby", qi: 0, t0: Date.now(), revealed: {}, lights: 0, board: [], count: 0, round: (st.round || 0) + 1 });
           return json({ ok: true });
         }
         if (b.advance) {

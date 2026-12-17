@@ -95,7 +95,7 @@ h1,h2{font-family:var(--disp);font-weight:400;line-height:1.05;margin:0;text-wra
 .clock{display:flex;align-items:flex-end;gap:12px}
 .timer{font-family:var(--disp);font-size:clamp(34px,3.6vw,56px);color:var(--ink);font-variant-numeric:tabular-nums;min-width:2ch;text-align:right;line-height:1}
 .candle{position:relative;width:36px;height:clamp(64px,8vh,100px);--p:100}
-.candle .wax{position:absolute;left:8px;bottom:8px;width:20px;height:calc(6px + var(--p) * (100% - 30px) / 100);background:linear-gradient(90deg,#ff4d5f,#e2001a 55%,#a50014);border-radius:4px 4px 2px 2px;transition:height .25s linear}
+.candle .wax{position:absolute;left:8px;bottom:8px;width:20px;height:calc(6px + var(--p) * (100% - 30px) / 100);background:linear-gradient(90deg,#ff4d5f,#e2001a 55%,#a50014);border-radius:4px 4px 2px 2px}
 .candle .wax::before{content:"";position:absolute;left:9px;top:-7px;width:2px;height:8px;background:#2a0612}
 .candle .flame{position:absolute;left:50%;top:-24px;width:14px;height:20px;margin-left:-7px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff 0 20%,#ffd66b 35%,#ff9b2f 70%,transparent 72%);animation:fl .18s ease-in-out infinite alternate;filter:drop-shadow(0 0 10px #ffb84d)}
 @keyframes fl{to{transform:scale(1.08,.94) rotate(3deg)}}
@@ -179,7 +179,7 @@ h1,h2{font-family:var(--disp);font-weight:400;line-height:1.05;margin:0;text-wra
 .pmeta{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:var(--muted)}
 .pmeta .timer{font-size:30px}
 .ribbon{height:10px;border-radius:5px;background:rgba(255,255,255,.12);overflow:hidden}
-.ribbon i{display:block;height:100%;width:100%;background:repeating-linear-gradient(-45deg,#fff6ef 0 8px,#e2001a 8px 16px);transition:width .25s linear}
+.ribbon i{display:block;height:100%;width:100%;background:repeating-linear-gradient(-45deg,#fff6ef 0 8px,#e2001a 8px 16px)}
 .pbtns{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;flex:1;align-content:end}
 .pb{position:relative;border-radius:16px;min-height:clamp(64px,11vh,96px);padding:10px 14px;background:var(--paper);color:var(--wine);font-weight:800;font-size:17px;line-height:1.2;display:flex;align-items:center;gap:12px;text-align:left;border-bottom:6px solid var(--c);transition:transform .12s,opacity .2s,background .2s}
 .pb .orn{width:46px}
@@ -268,23 +268,29 @@ function decorate(){
   for(let i=0,x=20;x<W;x+=44,i++){const y=cy(x)+16;g+=`<g class="bulb" style="animation-delay:${(i%6)*.4}s"><circle cx="${x}" cy="${y+8}" r="14" fill="url(#bh)" opacity=".55"/><rect x="${x-3}" y="${y-2}" width="6" height="6" rx="1" fill="#c9a24a"/><ellipse cx="${x}" cy="${y+9}" rx="5.5" ry="7.5" fill="${cols[i%5]}"/><ellipse cx="${x-1.8}" cy="${y+6}" rx="1.6" ry="2.6" fill="#fff" opacity=".7"/></g>`}
   for(const [x,c] of [[175,'#e2001a'],[700,'#e2001a'],[1225,'#e2001a'],[440,'#f3c64f'],[960,'#f3c64f']]){const y=cy(x)+4;for(let k=0;k<3;k++){const a=k*2.1+.4;g+=`<circle cx="${f1(x+5*Math.cos(a))}" cy="${f1(y+5*Math.sin(a))}" r="4.4" fill="${c}"/><circle cx="${f1(x+5*Math.cos(a)-1.3)}" cy="${f1(y+5*Math.sin(a)-1.5)}" r="1.2" fill="#fff" opacity=".7"/>`}}
   document.getElementById('gar').innerHTML=g+'</svg>';
-  /* landskap med detaljerte graner */
-  const fir=(x,base,h)=>{const tiers=5;let o='',snow='';
+  drawLand();
+}
+/* landskap med detaljerte graner */
+function FIR(x,base,h){const tiers=5;let o='',snow='';
     for(let i=0;i<tiers;i++){const top=base-h+i*h*.17,bot=top+h*.3,hw=h*(.12+i*.075);let pts=`${f1(x)},${f1(top)} `;
       const teeth=4+i;for(let k=0;k<=teeth;k++){const px=x+hw-(2*hw*k/teeth),py=bot+(k%2?-h*.04:0);pts+=`${f1(px)},${f1(py)} `}
       o+=`<polygon points="${pts}" fill="#123f2c"/><polygon points="${f1(x)},${f1(top)} ${f1(x+hw)},${f1(bot)} ${f1(x)},${f1(bot)}" fill="#1b5a3e" opacity=".9"/>`;
       snow+=`M${f1(x-hw*.95)} ${f1(bot-1)} Q${f1(x-hw*.5)} ${f1(bot-h*.05)} ${f1(x-hw*.1)} ${f1(bot-2)}`}
-    return o+`<path d="${snow}" stroke="#fbeef2" stroke-width="${f1(h*.035)}" stroke-linecap="round" fill="none"/><rect x="${f1(x-h*.035)}" y="${f1(base-h*.06)}" width="${f1(h*.07)}" height="${f1(h*.08)}" fill="#4a2312"/>`};
-  let land=`<svg viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice"><defs><radialGradient id="moon"><stop offset=".55" stop-color="#fff6ef"/><stop offset=".6" stop-color="#fff6ef" stop-opacity=".25"/><stop offset="1" stop-color="#fff6ef" stop-opacity="0"/></radialGradient><radialGradient id="win"><stop offset="0" stop-color="#ffd66b" stop-opacity=".8"/><stop offset="1" stop-color="#ffd66b" stop-opacity="0"/></radialGradient></defs>`;
-  land+=`<circle cx="1080" cy="40" r="40" fill="url(#moon)"/><path d="M0 105 Q180 55 400 98 T820 86 T1200 78 V170 H0Z" fill="#6b1736"/>`;
+    return o+`<path d="${snow}" stroke="#fbeef2" stroke-width="${f1(h*.035)}" stroke-linecap="round" fill="none"/><rect x="${f1(x-h*.035)}" y="${f1(base-h*.06)}" width="${f1(h*.07)}" height="${f1(h*.08)}" fill="#4a2312"/>`}
+function drawLand(){
+  const el=document.getElementById('land'),hh=el.clientHeight||100,LW=Math.max(700,Math.round(170*innerWidth/hh)),sx=LW/1200,X=v=>f1(v*sx);
+  const fir=(x,base,h)=>FIR(x*sx,base,h);
+  let land=`<svg viewBox="0 0 ${LW} 170" preserveAspectRatio="xMidYMax meet"><defs><radialGradient id="moon"><stop offset=".55" stop-color="#fff6ef"/><stop offset=".6" stop-color="#fff6ef" stop-opacity=".25"/><stop offset="1" stop-color="#fff6ef" stop-opacity="0"/></radialGradient><radialGradient id="win"><stop offset="0" stop-color="#ffd66b" stop-opacity=".8"/><stop offset="1" stop-color="#ffd66b" stop-opacity="0"/></radialGradient></defs>`;
+  land+=`<circle cx="${X(1080)}" cy="40" r="40" fill="url(#moon)"/><path d="M0 105 Q${X(180)} 55 ${X(400)} 98 T${X(820)} 86 T${LW} 78 V170 H0Z" fill="#6b1736"/>`;
   for(const [x,h] of [[60,70],[118,52],[560,46],[1010,62],[1080,48],[1150,78]])land+=fir(x,128,h);
-  land+=`<path d="M0 128 Q260 96 520 124 T1000 112 T1200 118 V170 H0Z" fill="#fbeef2"/><path d="M0 140 Q300 118 600 138 T1200 132" stroke="#f0dbe2" stroke-width="2" fill="none"/>`;
-  land+=`<g transform="translate(820 92)"><circle cx="20" cy="41" r="26" fill="url(#win)"/><rect x="0" y="22" width="70" height="44" fill="#b3123a"/><path d="M0 30h70M0 38h70M0 46h70M0 54h70" stroke="#9c0f31" stroke-width="1"/><path d="M-8 24 35 -6 78 24Z" fill="#3a0716"/><path d="M-8 24 35 -6 78 24 70 24 35 0 0 24Z" fill="#fff6ef"/><rect x="50" y="-4" width="9" height="16" fill="#3a0716"/><rect x="48" y="-6" width="13" height="4" fill="#fff6ef"/><rect x="12" y="33" width="16" height="15" fill="#ffd66b"/><path d="M20 33v15M12 40.5h16" stroke="#b3123a" stroke-width="1.5"/><rect x="42" y="38" width="14" height="28" fill="#3a0716"/><circle cx="53" cy="52" r="1.2" fill="#e9c46a"/><path d="M38 38q11-5 22 0" stroke="#1f7a4d" stroke-width="3" fill="none"/></g>`;
+  land+=`<path d="M0 128 Q${X(260)} 96 ${X(520)} 124 T${X(1000)} 112 T${LW} 118 V170 H0Z" fill="#fbeef2"/><path d="M0 140 Q${X(300)} 118 ${X(600)} 138 T${LW} 132" stroke="#f0dbe2" stroke-width="2" fill="none"/>`;
+  land+=`<g transform="translate(${X(820)} 92)"><circle cx="20" cy="41" r="26" fill="url(#win)"/><rect x="0" y="22" width="70" height="44" fill="#b3123a"/><path d="M0 30h70M0 38h70M0 46h70M0 54h70" stroke="#9c0f31" stroke-width="1"/><path d="M-8 24 35 -6 78 24Z" fill="#3a0716"/><path d="M-8 24 35 -6 78 24 70 24 35 0 0 24Z" fill="#fff6ef"/><rect x="50" y="-4" width="9" height="16" fill="#3a0716"/><rect x="48" y="-6" width="13" height="4" fill="#fff6ef"/><rect x="12" y="33" width="16" height="15" fill="#ffd66b"/><path d="M20 33v15M12 40.5h16" stroke="#b3123a" stroke-width="1.5"/><rect x="42" y="38" width="14" height="28" fill="#3a0716"/><circle cx="53" cy="52" r="1.2" fill="#e9c46a"/><path d="M38 38q11-5 22 0" stroke="#1f7a4d" stroke-width="3" fill="none"/></g>`;
   for(const [x,h] of [[250,96],[700,80],[940,58],[160,60]])land+=fir(x,150,h);
-  land+=`<g transform="translate(330 130)"><rect width="34" height="26" rx="2" fill="#e2001a"/><rect x="14" width="6" height="26" fill="#f3c64f"/><path d="M17 0c-6-8-14-6-12-1s8 2 12 1c4 1 10 4 12-1s-6-7-12 1" fill="#f3c64f"/><rect x="40" y="8" width="26" height="18" rx="2" fill="#f9cfe3"/><rect x="50" y="8" width="6" height="18" fill="#e2001a"/></g>`;
+  land+=`<g transform="translate(${X(330)} 130)"><rect width="34" height="26" rx="2" fill="#e2001a"/><rect x="14" width="6" height="26" fill="#f3c64f"/><path d="M17 0c-6-8-14-6-12-1s8 2 12 1c4 1 10 4 12-1s-6-7-12 1" fill="#f3c64f"/><rect x="40" y="8" width="26" height="18" rx="2" fill="#f9cfe3"/><rect x="50" y="8" width="6" height="18" fill="#e2001a"/></g>`;
   document.getElementById('land').innerHTML=land+'</svg>';
 }
 decorate();
+let rsz;addEventListener('resize',()=>{clearTimeout(rsz);rsz=setTimeout(drawLand,200)});
 document.body.insertAdjacentHTML('afterbegin',SVGDEFS);
 
 /* ================= Hjelpere ================= */
@@ -309,12 +315,12 @@ async function call(op,body,q=''){
 }
 
 /* ================= Tilstand ================= */
-let S=null,me=null,P={},keys=null,deadline=0,lastKey='',tick=null,showFasit=false,netErr=0,busy=false;
+let dKey='',S=null,me=null,P={},keys=null,deadline=0,lastKey='',tick=null,showFasit=false,netErr=0,busy=false;
 async function poll(){
   try{
     if(LEADER){const j=await call('leader');S=j.state;P=j.players||{};if(!showFasit)keys=j.keys}
     else{const j=await call('state',null,'&pid='+pid);S=j.state;me=j.me}
-    if(S)deadline=Date.now()+S.remaining;
+    if(S){const dk=S.sid+'-'+S.round+'-'+S.phase+'-'+S.qi,nd=Date.now()+S.remaining;deadline=(dk===dKey)?Math.min(deadline,nd):nd;dKey=dk}
     netErr=0;render();
   }catch(e){
     if(e.status===401){sdel('jq-pin',sessionStorage);pinScreen('Feil PIN-kode.');return}
@@ -327,8 +333,8 @@ const left=()=>Math.max(0,(deadline-Date.now())/1000);
 const answered=()=>!!(me&&S&&me.a&&me.a[S.qi]!=null);
 function screenKey(){
   if(!S)return 'none';
-  if(LEADER)return ['L',S.sid,S.phase,S.qi,showFasit].join('-');
-  return ['P',S.sid,S.phase,S.qi,!!me,answered()].join('-');
+  if(LEADER)return ['L',S.sid,S.round,S.phase,S.qi,showFasit].join('-');
+  return ['P',S.sid,S.round,S.phase,S.qi,!!me,answered()].join('-');
 }
 function render(force){
   const k=screenKey();
@@ -340,7 +346,7 @@ function render(force){
     const cd=$('cd');if(cd&&S){const tot=EST(S.qi)?40:30;cd.style.setProperty('--p',(left()/tot*100).toFixed(1));cd.classList.toggle('out',left()<=0)}
     const tb=$('ptb');if(tb&&S){const tot=EST(S.qi)?40:30;tb.style.width=(left()/tot*100)+'%'}
     if(!LEADER&&S&&S.phase==='q'&&left()<=0&&!answered()){document.querySelectorAll('.pb,#ef button').forEach(x=>x.disabled=true);const st=$('pst');if(st)st.textContent='Tiden er ute.'}
-  },250);
+  },100);
 }
 const lysPill=n=>`<span class="lys">${candle(true,22)}<span><b>${fmt(n)}</b> lys tent for Redd Barna</span></span>`;
 function candleRow(n,cap,ignite){const k=Math.min(n,cap);let s='';for(let i=0;i<k;i++)s+=candle(ignite?'ignite':true,30,ignite?(i*.12).toFixed(2):0);return s}
@@ -360,7 +366,7 @@ function pinScreen(msg){
 }
 async function lead(body,okMsg){if(busy)return;busy=true;try{await call('leader',body);if(okMsg)toast(okMsg);lastKey=''}catch(e){toast(e.message)}busy=false}
 const keysSet=()=>Array.isArray(keys)?keys.filter(v=>v!==null&&v!==''&&Number.isFinite(Number(v))).length:0;
-let confirmWipe=0;
+let confirmWipe=0,confirmRestart=0;
 function renderLeader(){
   if(!S||S.phase==='final'&&false){}
   const ph=S?S.phase:'none',qi=S?S.qi:0;
@@ -385,7 +391,7 @@ function renderLeader(){
       <div class="qmeta"><span>Spørsmål ${qi+1} av ${Q.length}</span><span class="clock"><span class="timer" data-left>${Math.ceil(left())}</span><span class="candle" id="cd"><span class="wax"><i class="flame"></i></span><span class="plate"></span></span></span></div>
       <h1 class="qt">${esc(q.q)}</h1>
       ${q.est?'<div class="estbig">Skriv inn tallet ditt på mobilen</div>':`<div class="opts">${q.a.map((a,i)=>`<div class="opt" style="--c:${AC[i]}">${orn(i)}<span>${esc(a)}</span></div>`).join('')}</div>`}
-      <div class="qfoot"><span class="pill"><b id="ac">0</b> av <b id="pc">0</b> har svart</span>${lysPill(S.lights)}<button class="ghost" id="adv">Vis svaret nå</button></div></main>`;
+      <div class="qfoot"><span class="pill"><b id="ac">0</b> av <b id="pc">0</b> har svart</span>${lysPill(S.lights)}<span class="row"><button class="ghost" id="rs">Start på nytt</button><button class="ghost" id="adv">Vis svaret nå</button></span></div></main>`;
   }else if(ph==='reveal'){
     const q=Q[qi],r=S.revealed[qi]||{},nl=r.nl||0;
     const litBox=`<div class="lit"><span class="row">${candleRow(nl,24,true)}</span><p>${nl?`<b>+${nl}</b> ${nl===1?'nytt lys':'nye lys'} tent for Redd Barna`:'Ingen nye lys denne gangen'} <span class="muted">· ${fmt(S.lights)} totalt</span></p></div>`;
@@ -396,14 +402,14 @@ function renderLeader(){
         <h1 class="qt" style="font-size:clamp(22px,2.4vw,36px)">${esc(q.q)}</h1>
         <div class="answer">${fmt(r.k)}</div>
         <div class="guesses">${(r.top||[]).map((g,i)=>`<div class="guess ${g.w?'w':''}"><span>${g.w?'★':i+1+'.'}</span><span style="text-align:left;overflow-wrap:anywhere">${esc(g.n)}</span><span>${fmt(g.g)} <small>(±${fmt(g.d)})</small></span></div>`).join('')||'<p class="muted">Ingen gjettet.</p>'}</div>
-        ${litBox}<button class="ghost" id="adv">Neste nå</button></main>`;
+        ${litBox}<div class="row"><button class="ghost" id="rs">Start på nytt</button><button class="ghost" id="adv">Neste nå</button></div></main>`;
     }else{
       const d=r.dist||[0,0,0,0],mx=Math.max(1,...d);
       h=`${top(1)}<main class="qv">
         <div class="qmeta"><span>Spørsmål ${qi+1} av ${Q.length}</span><span>${nextTxt} <span data-left>${Math.ceil(left())}</span> s</span></div>
         <h1 class="qt">${esc(q.q)}</h1>
         <div class="opts">${q.a.map((a,i)=>`<div class="opt ${i===r.k?'win':'dim'}" style="--c:${AC[i]}">${orn(i)}<span>${esc(a)}</span><span class="n">${d[i]}</span><i class="fill" data-w="${d[i]/mx*100}"></i></div>`).join('')}</div>
-        <div class="qfoot">${litBox}<span class="row">${boardStrip(S.board)}</span><button class="ghost" id="adv">Neste nå</button></div></main>`;
+        <div class="qfoot">${litBox}<span class="row">${boardStrip(S.board)}</span><span class="row"><button class="ghost" id="rs">Start på nytt</button><button class="ghost" id="adv">Neste nå</button></span></div></main>`;
     }
   }else if(ph==='final'){
     const t=S.board||[],ord=[1,0,2],hgt=[200,150,115],gc=[['#e2001a','#f3c64f'],['#1f7a4d','#f9cfe3'],['#d94f8f','#fff6ef']];
@@ -411,13 +417,14 @@ function renderLeader(){
       <div class="thanks"><div class="big">Sammen tente vi <b>${fmt(S.lights)}</b> lys for Redd Barna</div><div class="field">${candleRow(S.lights,160,true)}</div></div>
       <div class="podium">${ord.map(i=>t[i]?`<div class="pod"><span class="nm">${esc(t[i].n)}</span><span class="sc">${fmt(t[i].s)} poeng</span><div class="gift" style="height:min(${hgt[i]}px,${[24,18,14][i]}vh);--g:${gc[i][0]};--r:${gc[i][1]}">${BOW}<span>${t[i].p}</span></div></div>`:'<div></div>').join('')}</div>
       <p class="credit" style="margin:0 auto">God jul og godt nytt år! Spørsmålene er fra Redd Barnas nyttårsquiz 2026.</p>
-      <div class="row" style="justify-content:center"><button class="ghost" id="open">Ny økt</button><button class="ghost" id="wp">Slett deltakerdata</button></div></main>`;
+      <div class="row" style="justify-content:center"><button class="cta" id="rs">Start på nytt</button><button class="ghost" id="open">Ny økt</button><button class="ghost" id="wp">Slett deltakerdata</button></div></main>`;
   }
   app.innerHTML=`<div class="wrap">${h}</div>${showFasit?fasitHTML():''}`;
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
   on('open',()=>lead({open:true},'Lobbyen er åpen.'));
   on('start',()=>lead({start:true}));
   on('adv',()=>lead({advance:true}));
+  on('rs',()=>{if(!confirmRestart){confirmRestart=1;toast('Trykk «Start på nytt» en gang til. Alle blir med videre, men svar, poeng og lys nullstilles.');setTimeout(()=>confirmRestart=0,4000);return}confirmRestart=0;lead({restart:true},'Quizen er tilbake i lobbyen. Trykk Start når dere er klare.')});
   on('fas',()=>{showFasit=true;render(true)});
   on('wp',()=>{if(!confirmWipe){confirmWipe=1;toast('Trykk «Slett deltakerdata» en gang til for å slette kallenavn og svar.');setTimeout(()=>confirmWipe=0,4000);return}lead({wipe:true},'Deltakerdata er slettet.')});
   if(showFasit)bindFasit();
