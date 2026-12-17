@@ -51,6 +51,9 @@ h1,h2{font-family:var(--disp);font-weight:400;line-height:1.05;margin:0;text-wra
 .boot{display:grid;place-items:center;min-height:60vh;text-align:center;padding:24px;color:var(--muted)}
 .boot h1,.boot h2{color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--red);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;max-width:92vw;z-index:9}
+.fsbtn{position:fixed;right:14px;bottom:14px;z-index:7;display:flex;align-items:center;gap:8px;background:rgba(42,6,18,.8);border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;min-height:44px;font-weight:700;font-size:15px;color:var(--ink)}
+.fsbtn svg{width:18px;height:18px}
+:fullscreen .fsbtn,:-webkit-full-screen .fsbtn{opacity:.55}
 /* lys */
 .cnd{display:inline-block;vertical-align:bottom}
 .cnd .fl{transform-origin:50% 100%;animation:flk .16s ease-in-out infinite alternate}
@@ -200,6 +203,7 @@ h1,h2{font-family:var(--disp);font-weight:400;line-height:1.05;margin:0;text-wra
 <div class="garland" id="gar" aria-hidden="true"></div>
 <div class="land" id="land" aria-hidden="true"></div>
 <div id="app"><div class="boot">Kobler til julequizen …</div></div>
+<button class="fsbtn" id="fsb" hidden aria-label="Fullskjerm"></button>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
@@ -366,7 +370,7 @@ function pinScreen(msg){
 }
 async function lead(body,okMsg){if(busy)return;busy=true;try{await call('leader',body);if(okMsg)toast(okMsg);lastKey=''}catch(e){toast(e.message)}busy=false}
 const keysSet=()=>Array.isArray(keys)?keys.filter(v=>v!==null&&v!==''&&Number.isFinite(Number(v))).length:0;
-let confirmWipe=0,confirmRestart=0;
+let confirmWipe=0,confirmRestart=0,confirmReset=0;
 function renderLeader(){
   if(!S||S.phase==='final'&&false){}
   const ph=S?S.phase:'none',qi=S?S.qi:0;
@@ -436,10 +440,12 @@ function fasitHTML(){
   return `<div class="sheet"><div><div class="row" style="justify-content:space-between"><h2 style="font-size:30px">Fasit</h2><button class="ghost" id="fx">Lukk</button></div>
   <p class="muted" style="margin:0">Fasiten lagres bare på serveren og vises aldri for deltakerne før svaret avsløres. Ikke del skjermen mens du fyller den inn.</p>
   ${Q.map((q,i)=>`<div class="fq"><b>${i+1}</b><span>${esc(q.q)}</span>${q.est?`<input type="number" inputmode="numeric" min="0" step="1" data-k="${i}" value="${k[i]??''}" placeholder="Riktig tall">`:`<select data-k="${i}"><option value="">Velg riktig svar</option>${q.a.map((a,j)=>`<option value="${j}" ${k[i]===j?'selected':''}>${L[j]}: ${esc(a)}</option>`).join('')}</select>`}</div>`).join('')}
-  <div class="row"><button class="cta" id="fs">Lagre fasit</button></div></div></div>`;
+  <div class="row" style="justify-content:space-between"><button class="cta" id="fs">Lagre fasit</button><button class="ghost" id="fr">Nullstill fasit</button></div></div></div>`;
 }
 function bindFasit(){
   $('fx').onclick=()=>{showFasit=false;render(true)};
+  $('fr').onclick=async()=>{if(!confirmReset){confirmReset=1;toast('Trykk «Nullstill fasit» en gang til for å tømme alle svarene i fasiten.');setTimeout(()=>confirmReset=0,4000);return}confirmReset=0;
+    const k=Q.map(()=>null);keys=k;showFasit=false;await lead({keys:k},'Fasiten er nullstilt.');render(true)};
   $('fs').onclick=async()=>{const k=Q.map(()=>null);document.querySelectorAll('[data-k]').forEach(e=>{const i=+e.dataset.k;k[i]=e.value===''?null:Math.round(Number(e.value))});
     keys=k;showFasit=false;await lead({keys:k},`Fasiten er lagret (${keysSet()} av ${Q.length}).`);render(true)};
 }
@@ -508,6 +514,20 @@ function live(){
     [...ch.children].forEach(c=>{if(!act.some(([id])=>id===c.dataset.id))c.remove()})}
 }
 
+
+/* ================= Fullskjerm ================= */
+{
+  const fb=$('fsb'),de=document.documentElement;
+  const can=!!(de.requestFullscreen||de.webkitRequestFullscreen);
+  const isFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+  const IN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  const OUT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+  const upd=()=>{fb.innerHTML=isFs()?OUT+'<span>Avslutt fullskjerm</span>':IN+'<span>Fullskjerm</span>'};
+  if(can){fb.hidden=false;upd();
+    fb.onclick=async()=>{try{if(isFs())await(document.exitFullscreen||document.webkitExitFullscreen).call(document);else await(de.requestFullscreen||de.webkitRequestFullscreen).call(de)}catch(e){toast('Nettleseren tillot ikke fullskjerm.')}};
+    document.addEventListener('fullscreenchange',()=>{upd();setTimeout(drawLand,300)});document.addEventListener('webkitfullscreenchange',()=>{upd();setTimeout(drawLand,300)});
+  }
+}
 if(LEADER&&!pin())pinScreen();else poll();
 addEventListener('hashchange',()=>location.reload());
 }

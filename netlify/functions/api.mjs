@@ -207,6 +207,8 @@ export default async (req) => {
           await Promise.all(list.blobs.map((x) => store.delete(x.key)));
         };
         if (Array.isArray(b.keys)) {
+          const cur = await store.get("state", { type: "json" });
+          if (cur && (cur.phase === "q" || cur.phase === "reveal")) return json({ error: "Fasiten kan ikke endres mens quizen pågår" }, 409);
           const k = b.keys.slice(0, N).map((v) => (v === null || v === "" ? null : Number(v)));
           await store.setJSON("config", { keys: k });
           return json({ ok: true });
